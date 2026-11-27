@@ -447,6 +447,7 @@ def test_backend_benchmark_vulkan_auto_falls_back_to_working_kernel(monkeypatch)
     monkeypatch.setattr(vk_mod, "matmul_blk_tiled_into", lambda _a, _b, _out: (_ for _ in ()).throw(RuntimeError("blk")))
     monkeypatch.setattr(vk_mod, "matmul_vec4_32x32_tiled_into", lambda _a, _b, _out: (_ for _ in ()).throw(RuntimeError("32x32")))
     monkeypatch.setattr(vk_mod, "matmul_vec4_tiled_into", lambda _a, _b, _out: (_ for _ in ()).throw(RuntimeError("tile")))
+    monkeypatch.setattr(vk_mod, "matmul_tiled_into", lambda _a, _b, _out: (_ for _ in ()).throw(RuntimeError("tiled")))
     monkeypatch.setattr(vk_mod, "matmul_into", lambda _a, _b, _out: (_ for _ in ()).throw(RuntimeError("naive")))
     monkeypatch.setattr(vk_mod, "matmul_vec4_into", lambda _a, _b, _out: (_ for _ in ()).throw(RuntimeError("vec4")))
     # Transpose-aware kernels are probed at large sizes as well; they must
